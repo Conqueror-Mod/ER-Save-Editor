@@ -471,6 +471,8 @@ pub mod regulation_view_model {
                         reg_item_vm.id > 9100 || reg_item_vm.id < 9000
                     )
                     .collect::<Vec<RegulationItemViewModel>>(); 
+                    // Rows with no in-game name are unused/cut content, so keep them out of the add list.
+                    self.filtered_goods.retain(|i| !i.name.starts_with("[UNKOWN_"));
 
                     self.filtered_goods.sort_by(|a,b| {
                         if filter_text.is_empty() {
@@ -509,6 +511,8 @@ pub mod regulation_view_model {
                     }).filter(|i|{
                         i.id % 10_000 == 0
                     }).collect::<Vec<RegulationItemViewModel>>();
+                    // Rows with no in-game name are unused/cut content, so keep them out of the add list.
+                    self.filtered_weapons.retain(|i| !i.name.starts_with("[UNKOWN_"));
 
                     self.filtered_weapons.sort_by(|a,b| {
                         if filter_text.is_empty() {
@@ -538,6 +542,8 @@ pub mod regulation_view_model {
                     }).filter(|reg_item_vm|{
                         reg_item_vm.id > 40000
                     }).collect::<Vec<RegulationItemViewModel>>();
+                    // Rows with no in-game name are unused/cut content, so keep them out of the add list.
+                    self.filtered_protectors.retain(|i| !i.name.starts_with("[UNKOWN_"));
 
                     self.filtered_protectors.sort_by(|a,b| {
                         if filter_text.is_empty() {
@@ -567,6 +573,8 @@ pub mod regulation_view_model {
                     }).filter(|reg_item_vm|{
                         reg_item_vm.id > 10000
                     }).collect::<Vec<RegulationItemViewModel>>();
+                    // Rows with no in-game name are unused/cut content, so keep them out of the add list.
+                    self.filtered_gems.retain(|i| !i.name.starts_with("[UNKOWN_"));
 
                     self.filtered_gems.sort_by(|a,b| {
                         if filter_text.is_empty() {
@@ -594,6 +602,8 @@ pub mod regulation_view_model {
                         let distance = sorensen_dice(&reg_item_vm.name.to_lowercase(), &filter_text.to_lowercase());
                         distance > 0.3 
                     }).collect::<Vec<RegulationItemViewModel>>();
+                    // Rows with no in-game name are unused/cut content, so keep them out of the add list.
+                    self.filtered_accessories.retain(|i| !i.name.starts_with("[UNKOWN_"));
 
                     self.filtered_accessories.sort_by(|a,b| {
                         if filter_text.is_empty() {
